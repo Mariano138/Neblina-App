@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 import equal from 'fast-deep-equal';
 
@@ -10,7 +11,7 @@ import Navigate from '~/utils/Navigate';
 import { useLongPressStore } from '~/store/useLongPressStore';
 import { formatDate } from 'date-fns';
 import useButtonAnimation from '~/animations/useButtonAnimation';
-import Animated from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import useItemAnimation from '~/animations/useItemAnimation';
 
 const Item = ({ item }: { item: Note }) => {
@@ -29,53 +30,61 @@ const Item = ({ item }: { item: Note }) => {
   const { animatedItemStyle, onPressInNote, onPressOutNote } = useItemAnimation();
 
   return (
-    console.log('🔁 Renderizando', item.title),
-    (
-      <Animated.View style={[animatedItemStyle]}>
-        <Pressable
-          style={[
-            {
-              backgroundColor: item.color,
-              borderColor: isSelected ? 'black' : 'white',
-            },
-            styles.container,
-          ]}
-          onPressIn={onPressInNote}
-          onPressOut={onPressOutNote}
-          onPress={() => {
-            const { visible, toggleSelection } = useLongPressStore.getState(); //Lo escribo dentro de la funcion para evitar multiples renders.
-            if (visible) {
-              toggleSelection(item.id);
-            } else {
-              handleNavigate(item.id);
-            }
-          }}
-          onLongPress={() => handleLongPress(item.id)}>
-          <View style={styles.view}>
-            <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
-              {item.title}
-            </Text>
-            <Text style={styles.content} numberOfLines={4} ellipsizeMode="tail">
-              {item.content}
-            </Text>
+    <Animated.View
+      style={[
+        animatedItemStyle,
+        styles.container,
+        {
+          backgroundColor: isSelected ? '#ffffffa6' : item.color,
+          borderWidth: isSelected ? 3 : 1,
+          borderColor: isSelected ? '#cc4444ff' : '#999999',
 
-            <View style={styles.viewTrashButton}>
-              <Text style={styles.date}>{formattedDate}</Text>
+          transitionProperty: ['backgroundColor', 'borderWidth', 'borderColor', 'transform'],
+          transitionDuration: 300 as any,
+        },
+      ]}>
+      <Pressable
+        style={styles.containerPressable}
+        onPressIn={onPressInNote}
+        onPressOut={onPressOutNote}
+        onPress={() => {
+          const { visible, toggleSelection } = useLongPressStore.getState(); //Lo escribo dentro de la funcion para evitar multiples renders.
+          if (visible) {
+            toggleSelection(item.id);
+          } else {
+            handleNavigate(item.id);
+          }
+        }}
+        onLongPress={() => handleLongPress(item.id)}>
+        {item.pinned ? (
+          <Animated.View style={styles.pinned} entering={FadeIn} exiting={FadeOut}>
+            <AntDesign name="pushpin" size={24} color="black" />
+          </Animated.View>
+        ) : null}
+        <View style={styles.view}>
+          <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
+            {item.title}
+          </Text>
+          <Text style={styles.content} numberOfLines={4} ellipsizeMode="tail">
+            {item.content}
+          </Text>
 
-              <Animated.View style={[animatedButtonStyle, styles.trashButton, styles.shadowButton]}>
-                <Pressable
-                  onPressIn={onPressInButton}
-                  onPressOut={onPressOutButton}
-                  onPress={() => handleDelete(item.id)}
-                  style={styles.pressableStyles}>
-                  <Feather name="trash" size={24} color="#00000088" />
-                </Pressable>
-              </Animated.View>
-            </View>
+          <View style={styles.viewTrashButton}>
+            <Text style={styles.date}>{formattedDate}</Text>
+
+            <Animated.View style={[animatedButtonStyle, styles.trashButton, styles.shadowButton]}>
+              <Pressable
+                onPressIn={onPressInButton}
+                onPressOut={onPressOutButton}
+                onPress={() => handleDelete(item.id)}
+                style={styles.pressableStyles}>
+                <Feather name="trash" size={24} color="#00000088" />
+              </Pressable>
+            </Animated.View>
           </View>
-        </Pressable>
-      </Animated.View>
-    )
+        </View>
+      </Pressable>
+    </Animated.View>
   );
 };
 
@@ -91,6 +100,9 @@ const styles = StyleSheet.create({
     10px 10px 3px rgba(0, 0, 0, 0.20), 
     inset 2px 2px 2px rgba(0, 0, 0, 0.15)
     `,
+  },
+  containerPressable: {
+    flex: 1,
   },
   view: {
     flex: 1,
@@ -135,6 +147,11 @@ const styles = StyleSheet.create({
   },
   shadowButton: {
     boxShadow: `0px 4px 5px rgba(0, 0, 0, 0.25)`,
+  },
+  pinned: {
+    position: 'absolute',
+    right: 20,
+    top: 20,
   },
 });
 

@@ -11,7 +11,7 @@ export default function useUserActions({
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextAppState) => {
-      if (appState.current.match(/active/) && nextAppState === 'background') {
+      if (appState.current?.match(/active/) && nextAppState === 'background') {
         handleSubmit(false);
       }
       appState.current = nextAppState;

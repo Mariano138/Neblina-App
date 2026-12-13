@@ -4,7 +4,7 @@ import AddButton from '~/components/main-screen/AddButton';
 import Header from '~/components/main-screen/Header';
 import NotesList from '~/components/notes/NotesList';
 
-export default function HomeScreen() {
+export default function Home() {
   return (
     <SafeAreaView style={styles.container}>
       <Header />

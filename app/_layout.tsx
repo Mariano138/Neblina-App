@@ -1,12 +1,11 @@
-import { Navigation } from './navigation/RootNavigator';
-
+import { Suspense } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import { Suspense, useEffect } from 'react';
 
+import { Stack } from 'expo-router';
 import * as SQLite from 'expo-sqlite';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
-import migrations from './drizzle/migrations';
+import migrations from '~/drizzle/migrations';
 
 //Fonts
 import {
@@ -17,24 +16,23 @@ import {
   useFonts,
 } from '@expo-google-fonts/montserrat';
 
-//Creo mi DB y la integro en drizzle
+export const unstable_settings = {
+  anchor: 'index',
+};
+
+//Create the database and wrap it with Drizzle
 const expo = SQLite.openDatabaseSync('notes.db');
 const db = drizzle(expo);
 
-export default function App() {
+export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
 
-  let [fontsLoaded] = useFonts({
+  const [fontsLoaded] = useFonts({
     Montserrat_100Thin,
     Montserrat_300Light,
     Montserrat_700Bold,
     Montserrat_700Bold_Italic,
   });
-
-  //Manejo los distintos casos de la migracion
-  useEffect(() => {
-    if (!success) return;
-  }, [success]);
 
   if (error) {
     return (
@@ -62,7 +60,7 @@ export default function App() {
         databaseName="notes.db"
         options={{ enableChangeListener: true }}
         useSuspense>
-        <Navigation />
+        <Stack screenOptions={{ headerShown: false }} />
       </SQLite.SQLiteProvider>
     </Suspense>
   );

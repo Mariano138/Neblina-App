@@ -1,15 +1,11 @@
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Pressable, StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { RootStackParamList } from '~/types/navigation';
+import { useRouter } from 'expo-router';
 import Octicons from '@expo/vector-icons/Octicons';
 import useButtonAnimation from '~/animations/useButtonAnimation';
 
-type HomeScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
-
 export default function AddButton() {
-  const navigation = useNavigation<HomeScreenNavigationProp>();
+  const router = useRouter();
   const { animatedButtonStyle, onPressInButton, onPressOutButton } = useButtonAnimation({
     initialColor: '#E4F0FF',
     endColor: '#b3c4d8ff',
@@ -21,7 +17,7 @@ export default function AddButton() {
       <Pressable
         onPressIn={onPressInButton}
         onPressOut={onPressOutButton}
-        onPress={() => navigation.navigate('Form')}
+        onPress={() => router.push('/form')}
         style={styles.pressableStyles}>
         <Octicons name="pencil" size={24} color="black" />
       </Pressable>

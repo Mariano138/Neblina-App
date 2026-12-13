@@ -4,13 +4,15 @@ import Drizzle from '../utils/Drizzle';
 
 import GenerateColor from '~/utils/GenerateColor';
 import useNotifications from './useNotifications';
-import { useNavigation } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { Note } from '~/types/note';
 import { useLongPressStore } from '~/store/useLongPressStore';
 
 export default function useHandleButtons() {
   const db = Drizzle();
-  const navigation = useNavigation();
+  const router = useRouter();
+
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const { handleColorChange } = GenerateColor();
   const sendNotification = useNotifications();
@@ -37,7 +39,7 @@ export default function useHandleButtons() {
           item.color !== color ||
           item.reminderDate != reminderDate;
         if (!hasChanged) {
-          if (goBackAfterSave) navigation.goBack();
+          if (goBackAfterSave) goBack();
           return;
         }
       }
@@ -66,7 +68,7 @@ export default function useHandleButtons() {
         ]);
       }
       if (goBackAfterSave) {
-        (navigation.goBack(), handleClose());
+        (goBack(), handleClose());
       }
 
       //Si hay reminderDate la envio a mi funcion para crear el trigger de la notificacion
@@ -83,8 +85,9 @@ export default function useHandleButtons() {
       if (id) {
         await db.delete(notesTable).where(eq(notesTable.id, id));
       }
-      if (navigation.canGoBack()) {
-        (navigation.goBack(), handleClose());
+      if (router.canGoBack()) {
+        goBack();
+        handleClose();
       }
     } catch (error) {
       console.log('Error al eliminar la nota.', error);
@@ -93,7 +96,7 @@ export default function useHandleButtons() {
 
   //Funcion para volver atras.
   const handleBack = () => {
-    navigation.goBack();
+    goBack();
 
     handleClose();
   };

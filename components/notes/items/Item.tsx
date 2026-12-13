@@ -2,12 +2,12 @@ import React from 'react';
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import AntDesign from '@expo/vector-icons/AntDesign';
+import { useRouter } from 'expo-router';
 
 import equal from 'fast-deep-equal';
 
 import useHandleButtons from '~/hooks/useHandleButtons';
 import { Note } from '~/types/note';
-import Navigate from '~/utils/Navigate';
 import { useLongPressStore } from '~/store/useLongPressStore';
 import { formatDate } from 'date-fns';
 import useButtonAnimation from '~/animations/useButtonAnimation';
@@ -16,7 +16,7 @@ import useItemAnimation from '~/animations/useItemAnimation';
 
 const Item = ({ item }: { item: Note }) => {
   const { handleDelete } = useHandleButtons(); //Hook para borrar la nota.
-  const { handleNavigate } = Navigate(); //Util para navegar a la nota segun id.
+  const router = useRouter(); //Util para navegar a la nota segun id.
 
   const handleLongPress = useLongPressStore.getState().handleLongPress; //Llamo mi funcion sin suscribirme al store.
   const isSelected = useLongPressStore((state) => state.selectedNotes.includes(item.id));
@@ -52,7 +52,7 @@ const Item = ({ item }: { item: Note }) => {
           if (visible) {
             toggleSelection(item.id);
           } else {
-            handleNavigate(item.id);
+            router.push({ pathname: '/note/[id]', params: { id: String(item.id) } });
           }
         }}
         onLongPress={() => handleLongPress(item.id)}>

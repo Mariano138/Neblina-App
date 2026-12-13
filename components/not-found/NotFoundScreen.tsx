@@ -1,11 +1,14 @@
 import { StyleSheet, Text } from 'react-native';
+import { Link } from 'expo-router';
 
 export default function NotFoundScreen() {
-  //Este componente solo se muestra si no se puede acceder a la ruta deseada
+  //This component is shown when the requested route cannot be accessed.
   return (
     <>
       <Text style={styles.title}>{"This screen doesn't exist."}</Text>
-      <Text style={styles.linkText}>Go to home screen!</Text>
+      <Link href="/" style={styles.linkText}>
+        Go to home screen!
+      </Link>
     </>
   );
 }
@@ -14,10 +17,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 16,
-    paddingVertical: 16,
   },
   linkText: {
     fontSize: 14,

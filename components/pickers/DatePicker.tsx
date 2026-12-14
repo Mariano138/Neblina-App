@@ -1,4 +1,4 @@
-import { Pressable, SafeAreaView, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Note } from '~/types/note';

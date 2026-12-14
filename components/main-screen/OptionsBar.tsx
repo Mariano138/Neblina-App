@@ -1,10 +1,9 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
 import { notesTable } from '~/db/schema';
 import useHandleButtons from '~/hooks/useHandleButtons';
 import { useLongPressStore } from '~/store/useLongPressStore';
 import Drizzle from '~/utils/Drizzle';
-import { Pressable } from 'react-native';
 
 //Icons
 import Entypo from '@expo/vector-icons/Entypo';

@@ -29,13 +29,13 @@ export default function useButtonAnimation({
   });
 
   const onPressInButton = () => {
-    scale.value = withSpring(0.95);
-    progress.value = withTiming(1, { duration: 200, easing: Easing.linear });
+    scale.set(withSpring(0.95));
+    progress.set(withTiming(1, { duration: 200, easing: Easing.linear }));
   };
 
   const onPressOutButton = () => {
-    scale.value = withSpring(1);
-    progress.value = withTiming(0, { duration: 200, easing: Easing.linear });
+    scale.set(withSpring(1));
+    progress.set(withTiming(0, { duration: 200, easing: Easing.linear }));
   };
   return {
     animatedButtonStyle,

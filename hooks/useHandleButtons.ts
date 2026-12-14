@@ -37,7 +37,7 @@ export default function useHandleButtons() {
           item.title !== title ||
           item.content !== content ||
           item.color !== color ||
-          item.reminderDate != reminderDate;
+          (item.reminderDate ?? undefined) !== reminderDate;
         if (!hasChanged) {
           if (goBackAfterSave) goBack();
           return;
@@ -68,7 +68,8 @@ export default function useHandleButtons() {
         ]);
       }
       if (goBackAfterSave) {
-        (goBack(), handleClose());
+        goBack();
+        handleClose();
       }
 
       //Si hay reminderDate la envio a mi funcion para crear el trigger de la notificacion
@@ -117,7 +118,7 @@ export default function useHandleButtons() {
   const deleteReminder = async (
     id: number | undefined,
     onSelect: (date: Date | undefined) => void,
-    setShowDate: React.Dispatch<React.SetStateAction<Boolean>>
+    setShowDate: React.Dispatch<React.SetStateAction<boolean>>
   ) => {
     try {
       if (id) {

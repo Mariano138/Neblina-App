@@ -40,7 +40,7 @@ const Item = ({ item }: { item: Note }) => {
           borderColor: isSelected ? '#cc4444ff' : '#999999',
 
           transitionProperty: ['backgroundColor', 'borderWidth', 'borderColor', 'transform'],
-          transitionDuration: 300 as any,
+          transitionDuration: 300,
         },
       ]}>
       <Pressable

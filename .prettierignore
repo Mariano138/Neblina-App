@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+drizzle/
+.agents/
+.opencode/
+docs/
+specs/
+AGENTS.md
+MEMORY.md

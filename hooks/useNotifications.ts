@@ -11,11 +11,7 @@ Notifications.setNotificationHandler({
   }),
 });
 export default function useNotifications() {
-  useEffect(() => {
-    registerForNotifications();
-  }, []);
-
-  const registerForNotifications = async () => {
+  const registerForNotifications = useCallback(async () => {
     if (Device.isDevice) {
       const { status } = await Notifications.getPermissionsAsync();
       let finalStatus = status;
@@ -27,7 +23,11 @@ export default function useNotifications() {
         alert('No se concedieron permisos para notificaciones');
       }
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    registerForNotifications();
+  }, [registerForNotifications]);
 
   const sendNotification = useCallback(async (reminderDate: Date, title: string) => {
     await Notifications.scheduleNotificationAsync({

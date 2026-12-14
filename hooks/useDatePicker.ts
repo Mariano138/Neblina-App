@@ -14,7 +14,7 @@ export default function useDatePicker({ item, onSelect }: DatePickerProps) {
   const [show, setShow] = useState<boolean>(false); //Esto para mostrar o no el selector.
 
   const [tempDate, setTempDate] = useState<Date | undefined>(undefined); // Aca guardo mi fecha temporalmente para despues poder combinarla con la hora elegido y ahi recien guardarla con setDate.
-  const [showDate, setShowDate] = useState<Boolean>(false); //Muestra la fecha si se elije una
+  const [showDate, setShowDate] = useState<boolean>(false); //Muestra la fecha si se elije una
 
   const formatedDate = FormatDate(reminder); //Formateo la fecha para mostrarla acorde a las demas.
 

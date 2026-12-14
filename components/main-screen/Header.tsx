@@ -11,8 +11,8 @@ export default function Header() {
   const { progress, titleStyle, toolbarStyle } = useHeaderAnimations();
 
   useEffect(() => {
-    progress.value = withTiming(visible ? 1 : 0, { duration: 250 });
-  }, [visible]);
+    progress.set(withTiming(visible ? 1 : 0, { duration: 250 }));
+  }, [visible, progress]);
 
   return (
     <View style={styles.container}>

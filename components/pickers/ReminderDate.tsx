@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
-import { View, Text, Button, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 import useDatePicker from '~/hooks/useDatePicker';
 import useHandleButtons from '~/hooks/useHandleButtons';
 import { Note } from '~/types/note';

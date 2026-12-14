@@ -1,5 +1,3 @@
-import { View } from 'react-native';
-
 import NotesForm from '../NotesForm';
 
 import { Note } from '~/types/note';

@@ -1,6 +1,7 @@
-import { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import type { DateTimePickerChangeEvent } from '@react-native-community/datetimepicker';
 import { useState } from 'react';
 import { Note } from '~/types/note';
+import { parseStoredDate } from '~/utils/dateUtils';
 import { FormatDate } from '~/utils/FormatDate';
 
 type DatePickerProps = {
@@ -9,7 +10,8 @@ type DatePickerProps = {
 };
 
 export default function useDatePicker({ item, onSelect }: DatePickerProps) {
-  const [reminder, setReminder] = useState<Date>(new Date(item?.reminderDate ?? new Date())); //Tengo que transformar el remiderDate de la db a DATE porque datepicker solo acepta Date de value y no strings.
+  const initialReminder = item?.reminderDate ? parseStoredDate(item.reminderDate) : new Date();
+  const [reminder, setReminder] = useState<Date>(initialReminder); //Tengo que transformar el remiderDate de la db a DATE porque datepicker solo acepta Date de value y no strings.
   const [mode, setMode] = useState<'date' | 'time'>('date'); //El mode se refiere a si esta eligiendo la fecha o la hora.
   const [show, setShow] = useState<boolean>(false); //Esto para mostrar o no el selector.
 
@@ -18,14 +20,15 @@ export default function useDatePicker({ item, onSelect }: DatePickerProps) {
 
   const formatedDate = FormatDate(reminder); //Formateo la fecha para mostrarla acorde a las demas.
 
-  const handleChange = (event: DateTimePickerEvent, selectedDate: Date | undefined) => {
+  const handleDismiss = () => {
     //Si el usuario toca en cancelar la funcion termina y no prosigue.
-    if (event.type === 'dismissed') {
-      setShow(false);
-      setTempDate(undefined);
-      setShowDate(false);
-      return;
-    }
+    setShow(false);
+    setTempDate(undefined);
+    setShowDate(false);
+  };
+
+  const handleValueChange = (_event: DateTimePickerChangeEvent, selectedDate?: Date) => {
+    if (!selectedDate) return;
 
     //Guardo la fecha elegida en mi tempDate y pongo el mode en 'time' para que se ejecute mi else if y el show en true para que aparezca el Datepicker en pantalla.
     if (mode === 'date') {
@@ -34,7 +37,7 @@ export default function useDatePicker({ item, onSelect }: DatePickerProps) {
       setShow(true);
     }
     //Luego a esa fecha guardada en temp le agrego la hora y minutos elegidos y ahi recien la guardo con setDate.
-    else if (mode === 'time' && tempDate && selectedDate) {
+    else if (mode === 'time' && tempDate) {
       const combinedDate = new Date(tempDate);
       combinedDate.setHours(selectedDate.getHours());
       combinedDate.setMinutes(selectedDate.getMinutes());
@@ -63,7 +66,8 @@ export default function useDatePicker({ item, onSelect }: DatePickerProps) {
     setShowDate,
     showPicker,
 
-    handleChange,
+    handleDismiss,
+    handleValueChange,
     formatedDate,
   };
 }

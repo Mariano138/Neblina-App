@@ -7,6 +7,7 @@ import useNotifications from './useNotifications';
 import { useRouter } from 'expo-router';
 import { Note } from '~/types/note';
 import { useLongPressStore } from '~/store/useLongPressStore';
+import { toUtcIsoString } from '~/utils/dateUtils';
 
 export default function useHandleButtons() {
   const db = Drizzle();
@@ -31,13 +32,15 @@ export default function useHandleButtons() {
     item?: Note
   ) => {
     try {
+      const normalizedReminderDate = toUtcIsoString(reminderDate);
+
       //Si no cambia nada evito llamar a la db.
       if (item) {
         const hasChanged =
           item.title !== title ||
           item.content !== content ||
           item.color !== color ||
-          (item.reminderDate ?? undefined) !== reminderDate;
+          (toUtcIsoString(item.reminderDate) ?? undefined) !== normalizedReminderDate;
         if (!hasChanged) {
           if (goBackAfterSave) goBack();
           return;
@@ -51,19 +54,22 @@ export default function useHandleButtons() {
             title: title,
             content: content,
             color: color,
-            updatedDate: new Date().toString(),
-            reminderDate: reminderDate,
+            updatedDate: new Date().toISOString(),
+            reminderDate: normalizedReminderDate ?? null,
           })
           .where(eq(notesTable.id, id));
         //Actualizo el color
         handleColorChange(id, color);
       } else if (title.trim() || content.trim() !== '') {
+        const now = new Date().toISOString();
         await db.insert(notesTable).values([
           {
             title: title,
             content: content,
             color: color,
-            reminderDate: reminderDate,
+            createdDate: now,
+            updatedDate: now,
+            reminderDate: normalizedReminderDate ?? null,
           },
         ]);
       }
@@ -73,8 +79,8 @@ export default function useHandleButtons() {
       }
 
       //Si hay reminderDate la envio a mi funcion para crear el trigger de la notificacion
-      if (reminderDate != null) {
-        sendNotification(new Date(reminderDate), title);
+      if (normalizedReminderDate != null) {
+        sendNotification(new Date(normalizedReminderDate), title);
       }
     } catch (error) {
       console.log('Error al agregar la nota.', error);

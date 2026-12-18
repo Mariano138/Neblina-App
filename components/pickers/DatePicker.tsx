@@ -15,7 +15,7 @@ type DatePickerProps = {
 };
 
 const DatePicker = ({ datePicker }: DatePickerProps) => {
-  const { reminder, mode, show, showPicker, handleChange } = datePicker;
+  const { reminder, mode, show, showPicker, handleDismiss, handleValueChange } = datePicker;
   const reminderButton = useButtonAnimation({
     initialColor: '#f8edeb',
     endColor: '#f7d8d3ff',
@@ -31,7 +31,13 @@ const DatePicker = ({ datePicker }: DatePickerProps) => {
         <MaterialIcons name="access-alarm" size={24} color="black" />
       </Pressable>
       {show && (
-        <DateTimePicker value={reminder} mode={mode} is24Hour={true} onChange={handleChange} />
+        <DateTimePicker
+          value={reminder}
+          mode={mode}
+          is24Hour={true}
+          onValueChange={handleValueChange}
+          onDismiss={handleDismiss}
+        />
       )}
     </Animated.View>
   );

@@ -9,10 +9,10 @@ export const notesTable = sqliteTable('users_table', {
   color: text().notNull(),
   createdDate: text()
     .notNull()
-    .default(sql`CURRENT_TIMESTAMP`),
+    .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`),
   updatedDate: text()
     .notNull()
-    .default(sql`CURRENT_TIMESTAMP`),
+    .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`),
   reminderDate: text(),
   pinned: integer({ mode: 'boolean' }).default(false).notNull(),
 });

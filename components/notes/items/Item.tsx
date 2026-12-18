@@ -9,7 +9,8 @@ import equal from 'fast-deep-equal';
 import useHandleButtons from '~/hooks/useHandleButtons';
 import { Note } from '~/types/note';
 import { useLongPressStore } from '~/store/useLongPressStore';
-import { formatDate } from 'date-fns';
+import { format } from 'date-fns';
+import { parseStoredDate } from '~/utils/dateUtils';
 import useButtonAnimation from '~/animations/useButtonAnimation';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import useItemAnimation from '~/animations/useItemAnimation';
@@ -20,7 +21,7 @@ const Item = ({ item }: { item: Note }) => {
 
   const handleLongPress = useLongPressStore.getState().handleLongPress; //Llamo mi funcion sin suscribirme al store.
   const isSelected = useLongPressStore((state) => state.selectedNotes.includes(item.id));
-  const formattedDate = formatDate(item.updatedDate, 'dd MMM');
+  const formattedDate = format(parseStoredDate(item.updatedDate), 'dd MMM');
 
   const { animatedButtonStyle, onPressInButton, onPressOutButton } = useButtonAnimation({
     initialColor: '#FFC4C4',

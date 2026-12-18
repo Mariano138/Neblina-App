@@ -1,3 +1,4 @@
+import '~/i18n';
 import { Suspense } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
@@ -15,6 +16,7 @@ import {
   Montserrat_700Bold_Italic,
   useFonts,
 } from '@expo-google-fonts/montserrat';
+import { useTranslation } from 'react-i18next';
 
 export const unstable_settings = {
   anchor: 'index',
@@ -25,6 +27,7 @@ const expo = SQLite.openDatabaseSync('notes.db');
 const db = drizzle(expo);
 
 export default function RootLayout() {
+  const { t } = useTranslation();
   const { success, error } = useMigrations(db, migrations);
 
   const [fontsLoaded] = useFonts({
@@ -37,7 +40,11 @@ export default function RootLayout() {
   if (error) {
     return (
       <View>
-        <Text>Migration error: {error.message}</Text>
+        <Text>
+          {t('migrationErrorMessage', 'Migration error: {{message}}', {
+            message: error.message,
+          })}
+        </Text>
       </View>
     );
   }
@@ -45,7 +52,7 @@ export default function RootLayout() {
   if (!success) {
     return (
       <View>
-        <Text>Migration is in progress...</Text>
+        <Text>{t('migrationIsInProgress', 'Migration is in progress...')}</Text>
       </View>
     );
   }

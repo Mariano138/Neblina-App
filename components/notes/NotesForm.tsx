@@ -19,9 +19,11 @@ import useDatePicker from '~/hooks/useDatePicker';
 import ReminderDate from '../pickers/ReminderDate';
 import useButtonAnimation from '~/animations/useButtonAnimation';
 import Animated, { LinearTransition } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 
 //Recibo el item desde donde llaman a notes form para completar los campos
 export default function NotesForm({ item }: { item?: Note }) {
+  const { t } = useTranslation();
   const { title, setTitle, content, setContent, reminder, setReminder } = useNotesForm({ item });
   const datePickerProps = useDatePicker({ item, onSelect: setReminder });
   //{ reminder, mode, show, showDate, setShowDate, showPicker, handleChange, formatedDate }
@@ -117,14 +119,18 @@ export default function NotesForm({ item }: { item?: Note }) {
       <ColorPicker setColor={setColor} />
       <View style={styles.datesContainer}>
         {item && <Text style={styles.createdDate}>{createdDate}</Text>}
-        {item && <Text style={styles.updatedDate}>Editado: {updatedDate}</Text>}
+        {item && (
+          <Text style={styles.updatedDate}>
+            {t('editedLabel', 'Edited: {{updatedDate}}', { updatedDate })}
+          </Text>
+        )}
       </View>
       <Animated.View layout={LinearTransition}>
         <ReminderDate item={item} datePicker={datePickerProps} onSelect={setReminder} />
       </Animated.View>
       <TextInput
         style={styles.title}
-        placeholder="Título"
+        placeholder={t('titlePlaceholder', 'Title')}
         multiline
         value={title}
         onChangeText={(text) => setTitle(text)}
@@ -133,7 +139,7 @@ export default function NotesForm({ item }: { item?: Note }) {
       <View style={styles.line}></View>
       <TextInput
         style={styles.content}
-        placeholder="Nota"
+        placeholder={t('notePlaceholder', 'Note')}
         multiline
         value={content}
         onChangeText={(text) => setContent(text)}
@@ -173,7 +179,7 @@ const styles = StyleSheet.create({
     borderRadius: 100,
   },
   shadowButton: {
-    boxShadow: `0px 4px 5px rgba(0, 0, 0, 0.25)`,
+    boxShadow: '0px 4px 5px rgba(0, 0, 0, 0.25)',
   },
   datesContainer: {
     flexDirection: 'row',

@@ -1,9 +1,11 @@
 import { View, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 export default function Title() {
+  const { t } = useTranslation();
   return (
     <View>
-      <Text style={styles.title}>Neblina</Text>
+      <Text style={styles.title}>{t('appName', 'Neblina')}</Text>
     </View>
   );
 }

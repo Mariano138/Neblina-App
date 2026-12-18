@@ -6,6 +6,7 @@ import { Note } from '~/types/note';
 
 import Entypo from '@expo/vector-icons/Entypo';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 
 type DatePickerProps = {
   item?: Note;
@@ -14,6 +15,7 @@ type DatePickerProps = {
 };
 
 export default function ReminderDate({ datePicker, item, onSelect }: DatePickerProps) {
+  const { t } = useTranslation();
   const { formatedDate, setShowDate, showDate } = datePicker;
   const { deleteReminder } = useHandleButtons();
   return (
@@ -24,7 +26,9 @@ export default function ReminderDate({ datePicker, item, onSelect }: DatePickerP
           entering={FadeIn}
           exiting={FadeOut}
           style={styles.containerAnimated}>
-          <Text style={styles.title}>Recordatorio: {formatedDate}</Text>
+          <Text style={styles.title}>
+            {t('reminderLabel', 'Reminder: {{formatedDate}}', { formatedDate })}
+          </Text>
 
           <Pressable
             style={styles.deleteButton}

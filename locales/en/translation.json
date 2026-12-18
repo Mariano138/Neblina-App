@@ -1,0 +1,13 @@
+{
+  "appName": "Neblina",
+  "editedLabel": "Edited: {{updatedDate}}",
+  "goHome": "Go to home screen!",
+  "migrationErrorMessage": "Migration error: {{message}}",
+  "migrationIsInProgress": "Migration is in progress...",
+  "notePlaceholder": "Note",
+  "notFoundTitle": "This screen doesn't exist.",
+  "notificationPermissionDenied": "Notification permissions were not granted",
+  "reminderLabel": "Reminder: {{formatedDate}}",
+  "reminderNotificationTitle": "Ã°Å¸â€œÅ’ Reminder",
+  "titlePlaceholder": "Title"
+}

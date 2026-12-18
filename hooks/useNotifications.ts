@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
+import { t } from 'i18next';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -20,7 +21,7 @@ export default function useNotifications() {
         finalStatus = status;
       }
       if (finalStatus !== 'granted') {
-        alert('No se concedieron permisos para notificaciones');
+        alert(t('notificationPermissionDenied', 'Notification permissions were not granted'));
       }
     }
   }, []);
@@ -32,7 +33,7 @@ export default function useNotifications() {
   const sendNotification = useCallback(async (reminderDate: Date, title: string) => {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: '📌 Recordatorio',
+        title: t('reminderNotificationTitle', '📌 Reminder'),
         body: title,
       },
       trigger: {

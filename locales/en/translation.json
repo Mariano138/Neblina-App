@@ -8,6 +8,6 @@
   "notFoundTitle": "This screen doesn't exist.",
   "notificationPermissionDenied": "Notification permissions were not granted",
   "reminderLabel": "Reminder: {{formatedDate}}",
-  "reminderNotificationTitle": "Ã°Å¸â€œÅ’ Reminder",
+  "reminderNotificationTitle": "📌 Reminder",
   "titlePlaceholder": "Title"
 }

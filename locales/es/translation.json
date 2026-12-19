@@ -1,13 +1,13 @@
 {
   "appName": "Neblina",
   "editedLabel": "Editado: {{updatedDate}}",
-  "goHome": "Ã‚Â¡Ir a la pantalla de inicio!",
-  "migrationErrorMessage": "Error de migraciÃƒÂ³n: {{message}}",
-  "migrationIsInProgress": "MigraciÃƒÂ³n en progreso...",
+  "goHome": "¡Ir a la pantalla de inicio!",
+  "migrationErrorMessage": "Error de migración: {{message}}",
+  "migrationIsInProgress": "Migración en progreso...",
   "notePlaceholder": "Nota",
   "notFoundTitle": "Esta pantalla no existe.",
   "notificationPermissionDenied": "No se concedieron permisos para notificaciones",
   "reminderLabel": "Recordatorio: {{formatedDate}}",
-  "reminderNotificationTitle": "Ã°Å¸â€œÅ’ Recordatorio",
-  "titlePlaceholder": "TÃƒÂ­tulo"
+  "reminderNotificationTitle": "📌 Recordatorio",
+  "titlePlaceholder": "Título"
 }

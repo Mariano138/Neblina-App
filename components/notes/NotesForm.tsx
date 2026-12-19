@@ -36,7 +36,7 @@ export default function NotesForm({ item }: { item?: Note }) {
   const [color, setColor] = useState<string>(item?.color ?? randomColor); // Uso el color existente caso contrario genero uno.
 
   //Estas funciones llaman a las de mi hook pasandole los parametros necesarios para crear/actualizar borrar/cancelar.
-  const { handleAdd, handleDelete, handleBack } = useHandleButtons(); //Logica de agrear o borrar una nota de mi hook.
+  const { handleAdd, handleDelete } = useHandleButtons(); //Logica de agrear o borrar una nota de mi hook.
 
   const saveButton = useButtonAnimation({
     initialColor: '#DFFFE7',
@@ -79,6 +79,10 @@ export default function NotesForm({ item }: { item?: Note }) {
     }
   };
 
+  const handleBackPress = async () => {
+    await handleSubmit(true);
+  };
+
   return (
     <SafeAreaView style={[{ backgroundColor: color }, styles.container]}>
       <View style={styles.navButtons}>
@@ -86,7 +90,7 @@ export default function NotesForm({ item }: { item?: Note }) {
           <Pressable
             onPressIn={backButton.onPressInButton}
             onPressOut={backButton.onPressOutButton}
-            onPress={handleBack}>
+            onPress={handleBackPress}>
             <Feather name="arrow-left" size={24} color="black" />
           </Pressable>
         </Animated.View>

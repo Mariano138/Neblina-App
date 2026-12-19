@@ -33,6 +33,7 @@ export default function useHandleButtons() {
   ) => {
     try {
       const normalizedReminderDate = toUtcIsoString(reminderDate);
+      const hasContent = Boolean(title.trim() || content.trim());
 
       //Si no cambia nada evito llamar a la db.
       if (item) {
@@ -47,6 +48,8 @@ export default function useHandleButtons() {
         }
       }
 
+      let saved = false;
+
       if (id) {
         await db
           .update(notesTable)
@@ -60,7 +63,8 @@ export default function useHandleButtons() {
           .where(eq(notesTable.id, id));
         //Actualizo el color
         handleColorChange(id, color);
-      } else if (title.trim() || content.trim() !== '') {
+        saved = true;
+      } else if (hasContent) {
         const now = new Date().toISOString();
         await db.insert(notesTable).values([
           {
@@ -72,6 +76,7 @@ export default function useHandleButtons() {
             reminderDate: normalizedReminderDate ?? null,
           },
         ]);
+        saved = true;
       }
       if (goBackAfterSave) {
         goBack();
@@ -79,7 +84,7 @@ export default function useHandleButtons() {
       }
 
       //Si hay reminderDate la envio a mi funcion para crear el trigger de la notificacion
-      if (normalizedReminderDate != null) {
+      if (saved && normalizedReminderDate != null) {
         sendNotification(new Date(normalizedReminderDate), title);
       }
     } catch (error) {

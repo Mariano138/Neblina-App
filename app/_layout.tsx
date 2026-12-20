@@ -1,5 +1,5 @@
 import '~/i18n';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
 import { Stack } from 'expo-router';
@@ -17,6 +17,8 @@ import {
   useFonts,
 } from '@expo-google-fonts/montserrat';
 import { useTranslation } from 'react-i18next';
+import i18next, { changeLanguage } from 'i18next';
+import { getStoredLanguage } from '~/utils/languagePreference';
 
 export const unstable_settings = {
   anchor: 'index',
@@ -29,6 +31,7 @@ const db = drizzle(expo);
 export default function RootLayout() {
   const { t } = useTranslation();
   const { success, error } = useMigrations(db, migrations);
+  const [languageReady, setLanguageReady] = useState(false);
 
   const [fontsLoaded] = useFonts({
     Montserrat_100Thin,
@@ -36,6 +39,32 @@ export default function RootLayout() {
     Montserrat_700Bold,
     Montserrat_700Bold_Italic,
   });
+
+  useEffect(() => {
+    let active = true;
+
+    const loadLanguage = async () => {
+      try {
+        const storedLanguage = await getStoredLanguage();
+        if (!active) {
+          return;
+        }
+        if (storedLanguage && storedLanguage !== i18next.language) {
+          await changeLanguage(storedLanguage);
+        }
+      } finally {
+        if (active) {
+          setLanguageReady(true);
+        }
+      }
+    };
+
+    void loadLanguage();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (error) {
     return (
@@ -57,7 +86,7 @@ export default function RootLayout() {
     );
   }
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded || !languageReady) {
     return null;
   }
 

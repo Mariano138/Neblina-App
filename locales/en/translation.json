@@ -1,7 +1,11 @@
 {
   "appName": "Neblina",
   "editedLabel": "Edited: {{updatedDate}}",
+  "goBack": "Go back",
   "goHome": "Go to home screen!",
+  "languageEnglish": "English",
+  "languageLabel": "Language",
+  "languageSpanish": "Spanish",
   "migrationErrorMessage": "Migration error: {{message}}",
   "migrationIsInProgress": "Migration is in progress...",
   "notePlaceholder": "Note",
@@ -9,5 +13,6 @@
   "notificationPermissionDenied": "Notification permissions were not granted",
   "reminderLabel": "Reminder: {{formatedDate}}",
   "reminderNotificationTitle": "📌 Reminder",
+  "settingsTitle": "Settings",
   "titlePlaceholder": "Title"
 }
